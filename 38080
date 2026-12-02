@@ -1,0 +1,23 @@
+WITH reaction_counts AS (
+    SELECT
+        user_id,
+        reaction,
+        COUNT(*) AS reaction_cnt,
+        SUM(COUNT(*)) OVER (PARTITION BY user_id) AS total_cnt,
+        COUNT(DISTINCT content_id) OVER (PARTITION BY user_id) AS distinct_content_cnt,
+        ROW_NUMBER() OVER (
+            PARTITION BY user_id
+            ORDER BY COUNT(*) DESC, reaction ASC
+        ) AS rn
+    FROM reactions
+    GROUP BY user_id, reaction
+)
+SELECT
+    user_id,
+    reaction AS dominant_reaction,
+    ROUND(reaction_cnt / total_cnt, 2) AS reaction_ratio
+FROM reaction_counts
+WHERE rn = 1
+  AND distinct_content_cnt >= 5
+  AND (reaction_cnt / total_cnt) >= 0.60
+ORDER BY reaction_ratio DESC, user_id ASC;

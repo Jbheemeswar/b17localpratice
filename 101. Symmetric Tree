@@ -6,7 +6,7 @@ class Solution {
         q.add(root.right);
         
         while (!q.isEmpty()) {
-            TreeNode t1 = q.poll();
+            TreeNode t1 = q.poll(); 
             TreeNode t2 = q.poll();
             
             if (t1 == null && t2 == null) continue;

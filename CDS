@@ -1,0 +1,5 @@
+define table zstudent43a1
+{
+  key studid : abap.numc(8);
+  name : abap.char(9)
+  }

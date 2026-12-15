@@ -5,7 +5,7 @@ class Solution:
     def stoneGameII(self, piles: List[int]) -> int:
         n = len(piles)
 
-        # suffix[i] = total stones from i to the end
+        # suffix[i] = total stones from i to the end 
         suffix = [0] * (n + 1)
 
         for i in range(n - 1, -1, -1):

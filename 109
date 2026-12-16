@@ -8,7 +8,7 @@ class Solution:
         root = TreeNode(middle.val)
         root.right = self.sortedListToBST(middle.next)
         middle.next = None
-        root.left = self.sortedListToBST(head)
+        root.left = self.sortedListToBST(head)   
         return root
     
     def getMiddle(self, head: ListNode) -> ListNode:

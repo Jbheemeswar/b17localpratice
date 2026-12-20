@@ -6,7 +6,7 @@ WITH sorted_weight AS (
         ) total_weight
     FROM 
         queue
-)
+) 
 
 SELECT 
     person_name

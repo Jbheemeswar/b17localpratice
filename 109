@@ -10,7 +10,7 @@ class Solution:
         middle.next = None
         root.left = self.sortedListToBST(head)   
         return root
-    
+     
     def getMiddle(self, head: ListNode) -> ListNode:
         fast = head
         slow = head

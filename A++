@@ -1,0 +1,3 @@
+A = 345
+for a in range(A): 
+print(a);
